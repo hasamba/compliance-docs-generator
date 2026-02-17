@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compliance Docs Generator | Professional Compliance Made Simple</title>
+    <meta name="description" content="Generate GDPR, CCPA, and ISO 27001 compliance documents automatically. Professional templates for small businesses and freelancers.">
+    <style>
+        /* Modern Dark Theme Styling */
+        :root {
+            --primary-bg: #0a0b14;
+            --secondary-bg: #151825;
+            --accent-bg: #1e2139;
+            --primary-color: #64ffda;
+            --secondary-color: #bb86fc;
+            --text-primary: #e8eaed;
+            --text-secondary: #9aa0a6;
+            --border-color: #2d3748;
+            --error-color: #ff6b6b;
+            --warning-color: #ffd93d;
+            --success-color: #51cf66;
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --shadow-light: 0 4px 16px rgba(0, 0, 0, 0.3);
+            --shadow-heavy: 0 8px 32px rgba(0, 0, 0, 0.5);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--primary-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: var(--secondary-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .progress-bar {
+            width: 300px;
+            height: 4px;
+            background: var(--accent-bg);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        /* Main Content */
+        .main {
+            padding: 2rem 0;
+            min-height: calc(100vh - 80px);
+        }
+
+        .step {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Welcome Screen */
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            background: var(--secondary-bg);
+            border-radius: 16px;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-light);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .cta-button {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow-light);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        /* Form Styling */
+        .form-section {
+            background: var(--secondary-bg);
+            padding: 2rem;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-light);
+        }
+
+        .form-section h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            background: var(--accent-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(100, 255, 218, 0.1);
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            background: var(--accent-bg);
+            padding: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+        }
+
+        .checkbox-item:hover {
+            border-color: var(--primary-color);
+            background: rgba(100, 255, 218, 0.05);
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: auto;
+            margin-right: 0.5rem;
+        }
+
+        /* Navigation */
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: var(--accent-bg);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-light);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Compliance Dashboard */
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .score-card {
+            background: var(--secondary-bg);
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: var(--shadow-light);
+        }
+
+        .score-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: conic-gradient(var(--primary-color) 0deg, var(--accent-bg) 0deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            position: relative;
+        }
+
+        .score-circle::after {
+            content: '';
+            width: 80px;
+            height: 80px;
+            background: var(--secondary-bg);
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .score-text {
+            position: relative;
+            z-index: 1;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        /* Document Preview */
+        .document-preview {
+            background: var(--secondary-bg);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-light);
+        }
+
+        .document-header {
+            text-align: center;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .document-content {
+            background: var(--accent-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            font-family: 'Georgia', serif;
+            line-height: 1.8;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .container {
+                padding: 0 15px;
+            }
+
+            .form-section {
+                padding: 1.5rem;
+            }
+
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            .navigation {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .progress-bar {
+                width: 100%;
+            }
+        }
+
+        /* Utility Classes */
+        .text-center { text-align: center; }
+        .text-success { color: var(--success-color); }
+        .text-warning { color: var(--warning-color); }
+        .text-error { color: var(--error-color); }
+        .mb-2 { margin-bottom: 1rem; }
+        .mb-3 { margin-bottom: 1.5rem; }
+        .hidden { display: none; }
+
+        /* Copyright */
+        .copyright {
+            text-align: center;
+            padding: 2rem 0;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border-color);
+            margin-top: 4rem;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">🛡️ ComplianceGen</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <!-- Step 1: Welcome -->
+            <div id="step-1" class="step active">
+                <div class="hero">
+                    <h1>Professional Compliance Made Simple</h1>
+                    <p>Generate GDPR, CCPA, and ISO 27001 compliance documents automatically. Get professional, legally-compliant templates tailored to your business in minutes, not months.</p>
+                    <button class="cta-button" onclick="nextStep()">Start Assessment</button>
+                </div>
+
+                <div class="dashboard">
+                    <div class="score-card">
+                        <h3>🔒 GDPR Compliance</h3>
+                        <p>European data protection regulation covering all EU residents' personal data.</p>
+                    </div>
+                    <div class="score-card">
+                        <h3>🌎 CCPA Compliance</h3>
+                        <p>California Consumer Privacy Act protecting California residents' personal information.</p>
+                    </div>
+                    <div class="score-card">
+                        <h3>🏢 ISO 27001</h3>
+                        <p>International standard for information security management systems.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: Business Profile -->
+            <div id="step-2" class="step">
+                <div class="form-section">
+                    <h2>Business Profile</h2>
+                    <p class="mb-3">Tell us about your business to customize compliance documents.</p>
+
+                    <div class="form-group">
+                        <label for="companyName">Company Name *</label>
+                        <input type="text" id="companyName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="industry">Industry *</label>
+                        <select id="industry" required>
+                            <option value="">Select Industry</option>
+                            <option value="technology">Technology & Software</option>
+                            <option value="healthcare">Healthcare</option>
+                            <option value="finance">Financial Services</option>
+                            <option value="retail">Retail & E-commerce</option>
+                            <option value="education">Education</option>
+                            <option value="consulting">Consulting Services</option>
+                            <option value="marketing">Marketing & Advertising</option>
+                            <option value="real-estate">Real Estate</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="companySize">Company Size</label>
+                        <select id="companySize">
+                            <option value="1">1 person (Freelancer)</option>
+                            <option value="2-10">2-10 employees</option>
+                            <option value="11-50">11-50 employees</option>
+                            <option value="51-250">51-250 employees</option>
+                            <option value="250+">250+ employees</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="locations">Business Locations</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="eu" value="eu">
+                                <label for="eu">European Union</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="usa" value="usa">
+                                <label for="usa">United States</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="canada" value="canada">
+                                <label for="canada">Canada</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="uk" value="uk">
+                                <label for="uk">United Kingdom</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="navigation">
+                        <button class="btn btn-secondary" onclick="prevStep()">Back</button>
+                        <button class="btn btn-primary" onclick="nextStep()">Continue</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3: Data Practices -->
+            <div id="step-3" class="step">
+                <div class="form-section">
+                    <h2>Data Collection & Processing</h2>
+                    <p class="mb-3">Help us understand how you collect and process personal data.</p>
+
+                    <div class="form-group">
+                        <label>What types of personal data do you collect?</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="names" value="names">
+                                <label for="names">Names & Contact Info</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="financial" value="financial">
+                                <label for="financial">Financial Information</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="health" value="health">
+                                <label for="health">Health Information</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="behavioral" value="behavioral">
+                                <label for="behavioral">Behavioral Data</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="technical" value="technical">
+                                <label for="technical">Technical Data (IPs, cookies)</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="biometric" value="biometric">
+                                <label for="biometric">Biometric Data</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>How do you collect this data?</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="website" value="website">
+                                <label for="website">Website Forms</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="email" value="email">
+                                <label for="email">Email Communications</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="phone" value="phone">
+                                <label for="phone">Phone Calls</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="social" value="social">
+                                <label for="social">Social Media</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="third-party" value="third-party">
+                                <label for="third-party">Third-Party Sources</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dataRetention">How long do you retain personal data?</label>
+                        <select id="dataRetention">
+                            <option value="1-year">1 year</option>
+                            <option value="2-3-years">2-3 years</option>
+                            <option value="5-years">5 years</option>
+                            <option value="indefinite">Indefinitely</option>
+                            <option value="varies">Varies by data type</option>
+                        </select>
+                    </div>
+
+                    <div class="navigation">
+                        <button class="btn btn-secondary" onclick="prevStep()">Back</button>
+                        <button class="btn btn-primary" onclick="nextStep()">Continue</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 4: Security Practices -->
+            <div id="step-4" class="step">
+                <div class="form-section">
+                    <h2>Security & Infrastructure</h2>
+                    <p class="mb-3">Let us assess your current security practices and infrastructure.</p>
+
+                    <div class="form-group">
+                        <label>What security measures do you have in place?</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="encryption" value="encryption">
+                                <label for="encryption">Data Encryption</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="access-control" value="access-control">
+                                <label for="access-control">Access Controls</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="backups" value="backups">
+                                <label for="backups">Regular Backups</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="monitoring" value="monitoring">
+                                <label for="monitoring">Security Monitoring</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="training" value="training">
+                                <label for="training">Staff Training</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="incident-response" value="incident-response">
+                                <label for="incident-response">Incident Response Plan</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cloudProvider">Primary cloud/hosting provider</label>
+                        <select id="cloudProvider">
+                            <option value="aws">Amazon Web Services</option>
+                            <option value="azure">Microsoft Azure</option>
+                            <option value="gcp">Google Cloud Platform</option>
+                            <option value="other">Other/On-premise</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Do you share data with third parties?</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="analytics" value="analytics">
+                                <label for="analytics">Analytics Providers</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="marketing-tools" value="marketing-tools">
+                                <label for="marketing-tools">Marketing Tools</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="payment" value="payment">
+                                <label for="payment">Payment Processors</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="support" value="support">
+                                <label for="support">Customer Support Tools</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="navigation">
+                        <button class="btn btn-secondary" onclick="prevStep()">Back</button>
+                        <button class="btn btn-primary" onclick="nextStep()">Generate Documents</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 5: Results Dashboard -->
+            <div id="step-5" class="step">
+                <div class="form-section">
+                    <h2>Your Compliance Assessment</h2>
+                    <p class="mb-3">Based on your responses, here's your compliance score and generated documents.</p>
+
+                    <div class="dashboard">
+                        <div class="score-card">
+                            <div class="score-circle" id="gdprScore">
+                                <div class="score-text" id="gdprScoreText">--%</div>
+                            </div>
+                            <h3>GDPR Compliance</h3>
+                            <p id="gdprStatus">Calculating...</p>
+                        </div>
+                        <div class="score-card">
+                            <div class="score-circle" id="ccpaScore">
+                                <div class="score-text" id="ccpaScoreText">--%</div>
+                            </div>
+                            <h3>CCPA Compliance</h3>
+                            <p id="ccpaStatus">Calculating...</p>
+                        </div>
+                        <div class="score-card">
+                            <div class="score-circle" id="isoScore">
+                                <div class="score-text" id="isoScoreText">--%</div>
+                            </div>
+                            <h3>ISO 27001 Readiness</h3>
+                            <p id="isoStatus">Calculating...</p>
+                        </div>
+                    </div>
+
+                    <div class="document-preview">
+                        <div class="document-header">
+                            <h3>Generated Privacy Policy Preview</h3>
+                        </div>
+                        <div class="document-content" id="documentPreview">
+                            <p><strong>Privacy Policy generated based on your responses...</strong></p>
+                        </div>
+                    </div>
+
+                    <div class="navigation">
+                        <button class="btn btn-secondary" onclick="prevStep()">Back</button>
+                        <button class="btn btn-primary" onclick="downloadDocuments()">Download All Documents</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="copyright">
+        <div class="container">
+            <p>&copy; 2026 ComplianceGen. All rights reserved to Yaniv Radunsky. This tool provides templates only - please consult with legal professionals for compliance assurance.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Application State
+        let currentStep = 1;
+        const totalSteps = 5;
+        let formData = {};
+        let complianceScores = { gdpr: 0, ccpa: 0, iso: 0 };
+
+        // Progress Management
+        function updateProgress() {
+            const progress = ((currentStep - 1) / (totalSteps - 1)) * 100;
+            document.getElementById('progressFill').style.width = `${progress}%`;
+        }
+
+        // Step Navigation
+        function nextStep() {
+            if (currentStep < totalSteps) {
+                // Validate current step
+                if (validateCurrentStep()) {
+                    document.getElementById(`step-${currentStep}`).classList.remove('active');
+                    currentStep++;
+                    document.getElementById(`step-${currentStep}`).classList.add('active');
+                    updateProgress();
+                    
+                    // Generate results on final step
+                    if (currentStep === 5) {
+                        generateResults();
+                    }
+                }
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 1) {
+                document.getElementById(`step-${currentStep}`).classList.remove('active');
+                currentStep--;
+                document.getElementById(`step-${currentStep}`).classList.add('active');
+                updateProgress();
+            }
+        }
+
+        // Form Validation
+        function validateCurrentStep() {
+            const currentStepElement = document.getElementById(`step-${currentStep}`);
+            const requiredFields = currentStepElement.querySelectorAll('input[required], select[required]');
+            
+            for (let field of requiredFields) {
+                if (!field.value.trim()) {
+                    field.focus();
+                    field.style.borderColor = 'var(--error-color)';
+                    setTimeout(() => {
+                        field.style.borderColor = '';
+                    }, 3000);
+                    return false;
+                }
+            }
+            
+            // Collect form data
+            collectFormData();
+            return true;
+        }
+
+        // Data Collection
+        function collectFormData() {
+            // Business Profile
+            formData.companyName = document.getElementById('companyName')?.value || '';
+            formData.industry = document.getElementById('industry')?.value || '';
+            formData.companySize = document.getElementById('companySize')?.value || '';
+            
+            // Locations
+            formData.locations = [];
+            ['eu', 'usa', 'canada', 'uk'].forEach(loc => {
+                if (document.getElementById(loc)?.checked) {
+                    formData.locations.push(loc);
+                }
+            });
+
+            // Data Types
+            formData.dataTypes = [];
+            ['names', 'financial', 'health', 'behavioral', 'technical', 'biometric'].forEach(type => {
+                if (document.getElementById(type)?.checked) {
+                    formData.dataTypes.push(type);
+                }
+            });
+
+            // Collection Methods
+            formData.collectionMethods = [];
+            ['website', 'email', 'phone', 'social', 'third-party'].forEach(method => {
+                if (document.getElementById(method)?.checked) {
+                    formData.collectionMethods.push(method);
+                }
+            });
+
+            formData.dataRetention = document.getElementById('dataRetention')?.value || '';
+
+            // Security Measures
+            formData.securityMeasures = [];
+            ['encryption', 'access-control', 'backups', 'monitoring', 'training', 'incident-response'].forEach(measure => {
+                if (document.getElementById(measure)?.checked) {
+                    formData.securityMeasures.push(measure);
+                }
+            });
+
+            formData.cloudProvider = document.getElementById('cloudProvider')?.value || '';
+
+            // Third Party Sharing
+            formData.thirdPartySharing = [];
+            ['analytics', 'marketing-tools', 'payment', 'support'].forEach(party => {
+                if (document.getElementById(party)?.checked) {
+                    formData.thirdPartySharing.push(party);
+                }
+            });
+        }
+
+        // Compliance Scoring Algorithm
+        function calculateComplianceScores() {
+            let gdprScore = 60; // Base score
+            let ccpaScore = 65;
+            let isoScore = 50;
+
+            // Data type risks
+            const riskyDataTypes = ['financial', 'health', 'biometric'];
+            const hasRiskyData = formData.dataTypes.some(type => riskyDataTypes.includes(type));
+            if (hasRiskyData) {
+                gdprScore -= 10;
+                ccpaScore -= 5;
+                isoScore -= 15;
+            }
+
+            // Security measures boost
+            const securityBonus = Math.min(formData.securityMeasures.length * 5, 25);
+            gdprScore += securityBonus;
+            ccpaScore += securityBonus;
+            isoScore += securityBonus * 1.2;
+
+            // Location compliance
+            if (formData.locations.includes('eu')) {
+                gdprScore += 10;
+            }
+            if (formData.locations.includes('usa')) {
+                ccpaScore += 10;
+            }
+
+            // Data retention policy
+            if (formData.dataRetention && formData.dataRetention !== 'indefinite') {
+                gdprScore += 10;
+                ccpaScore += 8;
+                isoScore += 5;
+            }
+
+            // Third party sharing penalties
+            if (formData.thirdPartySharing.length > 2) {
+                gdprScore -= 8;
+                ccpaScore -= 6;
+            }
+
+            // Ensure scores are within 0-100 range
+            complianceScores.gdpr = Math.max(0, Math.min(100, Math.round(gdprScore)));
+            complianceScores.ccpa = Math.max(0, Math.min(100, Math.round(ccpaScore)));
+            complianceScores.iso = Math.max(0, Math.min(100, Math.round(isoScore)));
+        }
+
+        // Results Generation
+        function generateResults() {
+            calculateComplianceScores();
+            
+            // Update score displays
+            updateScoreDisplay('gdpr', complianceScores.gdpr);
+            updateScoreDisplay('ccpa', complianceScores.ccpa);
+            updateScoreDisplay('iso', complianceScores.iso);
+
+            // Generate document preview
+            generateDocumentPreview();
+        }
+
+        function updateScoreDisplay(type, score) {
+            const circle = document.getElementById(`${type}Score`);
+            const text = document.getElementById(`${type}ScoreText`);
+            const status = document.getElementById(`${type}Status`);
+
+            // Update score circle
+            const degrees = (score / 100) * 360;
+            circle.style.background = `conic-gradient(var(--primary-color) ${degrees}deg, var(--accent-bg) ${degrees}deg)`;
+            text.textContent = `${score}%`;
+
+            // Update status text
+            let statusText = '';
+            let statusClass = '';
+            if (score >= 80) {
+                statusText = 'Excellent compliance level';
+                statusClass = 'text-success';
+            } else if (score >= 60) {
+                statusText = 'Good compliance level';
+                statusClass = 'text-warning';
+            } else {
+                statusText = 'Needs improvement';
+                statusClass = 'text-error';
+            }
+            
+            status.textContent = statusText;
+            status.className = statusClass;
+        }
+
+        function generateDocumentPreview() {
+            const preview = document.getElementById('documentPreview');
+            const companyName = formData.companyName || 'Your Company';
+            
+            const privacyPolicy = `
+                <h4>Privacy Policy for ${companyName}</h4>
+                <p><em>Last updated: ${new Date().toDateString()}</em></p>
+                
+                <h5>1. Information We Collect</h5>
+                <p>We collect the following types of personal information:</p>
+                <ul>
+                    ${formData.dataTypes.map(type => `<li>${formatDataType(type)}</li>`).join('')}
+                </ul>
+
+                <h5>2. How We Collect Information</h5>
+                <p>We collect personal information through:</p>
+                <ul>
+                    ${formData.collectionMethods.map(method => `<li>${formatCollectionMethod(method)}</li>`).join('')}
+                </ul>
+
+                <h5>3. Data Retention</h5>
+                <p>We retain personal data for: ${formatRetentionPeriod(formData.dataRetention)}.</p>
+
+                <h5>4. Security Measures</h5>
+                <p>We implement the following security measures to protect your data:</p>
+                <ul>
+                    ${formData.securityMeasures.map(measure => `<li>${formatSecurityMeasure(measure)}</li>`).join('')}
+                </ul>
+
+                <h5>5. Third-Party Sharing</h5>
+                <p>We may share your information with:</p>
+                <ul>
+                    ${formData.thirdPartySharing.length > 0 ? 
+                        formData.thirdPartySharing.map(party => `<li>${formatThirdParty(party)}</li>`).join('') :
+                        '<li>We do not share your personal information with third parties</li>'}
+                </ul>
+
+                <h5>6. Your Rights</h5>
+                <p>You have the right to:</p>
+                <ul>
+                    <li>Access your personal data</li>
+                    <li>Correct inaccurate data</li>
+                    <li>Request deletion of your data</li>
+                    <li>Object to processing of your data</li>
+                    <li>Data portability</li>
+                </ul>
+
+                <h5>7. Contact Information</h5>
+                <p>For questions about this Privacy Policy, please contact us at [YOUR CONTACT EMAIL].</p>
+
+                <p><em>This document was generated using ComplianceGen and should be reviewed by legal professionals before implementation.</em></p>
+            `;
+
+            preview.innerHTML = privacyPolicy;
+        }
+
+        // Formatting Helpers
+        function formatDataType(type) {
+            const types = {
+                'names': 'Names and contact information',
+                'financial': 'Financial information',
+                'health': 'Health information',
+                'behavioral': 'Behavioral and usage data',
+                'technical': 'Technical data (IP addresses, cookies)',
+                'biometric': 'Biometric data'
+            };
+            return types[type] || type;
+        }
+
+        function formatCollectionMethod(method) {
+            const methods = {
+                'website': 'Website forms and interactions',
+                'email': 'Email communications',
+                'phone': 'Phone conversations',
+                'social': 'Social media platforms',
+                'third-party': 'Third-party sources'
+            };
+            return methods[method] || method;
+        }
+
+        function formatRetentionPeriod(period) {
+            const periods = {
+                '1-year': 'one year',
+                '2-3-years': '2-3 years',
+                '5-years': 'five years',
+                'indefinite': 'indefinitely (subject to legal requirements)',
+                'varies': 'varying periods depending on data type'
+            };
+            return periods[period] || period;
+        }
+
+        function formatSecurityMeasure(measure) {
+            const measures = {
+                'encryption': 'Data encryption in transit and at rest',
+                'access-control': 'Role-based access controls',
+                'backups': 'Regular data backups',
+                'monitoring': 'Continuous security monitoring',
+                'training': 'Regular staff security training',
+                'incident-response': 'Incident response procedures'
+            };
+            return measures[measure] || measure;
+        }
+
+        function formatThirdParty(party) {
+            const parties = {
+                'analytics': 'Analytics and performance monitoring services',
+                'marketing-tools': 'Marketing and communication tools',
+                'payment': 'Payment processing services',
+                'support': 'Customer support and help desk services'
+            };
+            return parties[party] || party;
+        }
+
+        // Document Download
+        function downloadDocuments() {
+            const documents = generateAllDocuments();
+            
+            // Create and trigger download for each document
+            documents.forEach(doc => {
+                const blob = new Blob([doc.content], { type: 'text/html' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = doc.filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            });
+
+            // Show success message
+            alert('Documents downloaded successfully! Please review with legal professionals before implementation.');
+        }
+
+        function generateAllDocuments() {
+            const companyName = formData.companyName || 'Your Company';
+            const documents = [];
+
+            // Privacy Policy
+            documents.push({
+                filename: `${companyName.replace(/\s+/g, '_')}_Privacy_Policy.html`,
+                content: generateFullPrivacyPolicy()
+            });
+
+            // Data Processing Agreement
+            documents.push({
+                filename: `${companyName.replace(/\s+/g, '_')}_Data_Processing_Agreement.html`,
+                content: generateDataProcessingAgreement()
+            });
+
+            // Cookie Policy
+            if (formData.collectionMethods.includes('website')) {
+                documents.push({
+                    filename: `${companyName.replace(/\s+/g, '_')}_Cookie_Policy.html`,
+                    content: generateCookiePolicy()
+                });
+            }
+
+            // Incident Response Plan
+            if (formData.securityMeasures.includes('incident-response')) {
+                documents.push({
+                    filename: `${companyName.replace(/\s+/g, '_')}_Incident_Response_Plan.html`,
+                    content: generateIncidentResponsePlan()
+                });
+            }
+
+            // Compliance Checklist
+            documents.push({
+                filename: `${companyName.replace(/\s+/g, '_')}_Compliance_Checklist.html`,
+                content: generateComplianceChecklist()
+            });
+
+            return documents;
+        }
+
+        function generateFullPrivacyPolicy() {
+            const companyName = formData.companyName || 'Your Company';
+            return `
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Privacy Policy - ${companyName}</title>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; max-width: 800px; margin: 0 auto; padding: 20px; }
+        h1, h2 { color: #333; }
+        .header { text-align: center; border-bottom: 2px solid #333; padding-bottom: 20px; margin-bottom: 30px; }
+        .section { margin-bottom: 30px; }
+        .footer { text-align: center; font-style: italic; border-top: 1px solid #ccc; padding-top: 20px; margin-top: 40px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Privacy Policy</h1>
+        <h2>${companyName}</h2>
+        <p>Effective Date: ${new Date().toDateString()}</p>
+    </div>
+
+    <div class="section">
+        <h2>1. Introduction</h2>
+        <p>This Privacy Policy describes how ${companyName} ("we," "our," or "us") collects, uses, and shares information about you when you use our services.</p>
+    </div>
+
+    <div class="section">
+        <h2>2. Information We Collect</h2>
+        <p>We collect the following types of personal information:</p>
+        <ul>
+            ${formData.dataTypes.map(type => `<li>${formatDataType(type)}</li>`).join('')}
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>3. How We Collect Information</h2>
+        <p>We collect personal information through:</p>
+        <ul>
+            ${formData.collectionMethods.map(method => `<li>${formatCollectionMethod(method)}</li>`).join('')}
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>4. How We Use Your Information</h2>
+        <ul>
+            <li>To provide and maintain our services</li>
+            <li>To communicate with you</li>
+            <li>To improve our services</li>
+            <li>To comply with legal obligations</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>5. Information Sharing</h2>
+        ${formData.thirdPartySharing.length > 0 ? 
+            `<p>We may share your information with:</p>
+            <ul>${formData.thirdPartySharing.map(party => `<li>${formatThirdParty(party)}</li>`).join('')}</ul>` :
+            '<p>We do not sell, trade, or otherwise transfer your personal information to third parties.</p>'}
+    </div>
+
+    <div class="section">
+        <h2>6. Data Security</h2>
+        <p>We implement appropriate security measures:</p>
+        <ul>
+            ${formData.securityMeasures.map(measure => `<li>${formatSecurityMeasure(measure)}</li>`).join('')}
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>7. Data Retention</h2>
+        <p>We retain personal data for: ${formatRetentionPeriod(formData.dataRetention)}.</p>
+    </div>
+
+    <div class="section">
+        <h2>8. Your Rights</h2>
+        <p>Depending on your location, you may have the following rights:</p>
+        <ul>
+            <li>Right to access your personal data</li>
+            <li>Right to correct inaccurate data</li>
+            <li>Right to request deletion of your data</li>
+            <li>Right to object to processing</li>
+            <li>Right to data portability</li>
+            <li>Right to withdraw consent</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>9. Contact Information</h2>
+        <p>For questions about this Privacy Policy or to exercise your rights, please contact us at:</p>
+        <p>[Your contact information]</p>
+    </div>
+
+    <div class="footer">
+        <p>This document was generated using ComplianceGen. Please have it reviewed by legal professionals before implementation.</p>
+        <p>&copy; 2026 All rights reserved to Yaniv Radunsky.</p>
+    </div>
+</body>
+</html>
+            `;
+        }
+
+        function generateDataProcessingAgreement() {
+            const companyName = formData.companyName || 'Your Company';
+            return `
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Data Processing Agreement - ${companyName}</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; max-width: 800px; margin: 0 auto; padding: 20px; }
+        h1, h2 { color: #333; }
+        .header { text-align: center; border-bottom: 2px solid #333; padding-bottom: 20px; margin-bottom: 30px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Data Processing Agreement</h1>
+        <h2>${companyName}</h2>
+        <p>Effective Date: ${new Date().toDateString()}</p>
+    </div>
+
+    <h2>1. Purpose and Scope</h2>
+    <p>This Data Processing Agreement ("DPA") governs the processing of personal data by ${companyName} in accordance with applicable data protection laws.</p>
+
+    <h2>2. Data Processing Details</h2>
+    <p><strong>Categories of data subjects:</strong> Customers, website visitors, employees</p>
+    <p><strong>Types of personal data:</strong> ${formData.dataTypes.map(formatDataType).join(', ')}</p>
+    <p><strong>Processing purposes:</strong> Service delivery, communication, legal compliance</p>
+
+    <h2>3. Security Measures</h2>
+    <ul>
+        ${formData.securityMeasures.map(measure => `<li>${formatSecurityMeasure(measure)}</li>`).join('')}
+    </ul>
+
+    <h2>4. Data Transfers</h2>
+    <p>Data may be processed in the following locations: ${formData.locations.join(', ').toUpperCase()}</p>
+
+    <h2>5. Data Subject Rights</h2>
+    <p>We will assist with fulfilling data subject requests including access, rectification, erasure, and portability.</p>
+
+    <p><em>This document was generated using ComplianceGen. Please have it reviewed by legal professionals.</em></p>
+    <p>&copy; 2026 All rights reserved to Yaniv Radunsky.</p>
+</body>
+</html>
+            `;
+        }
+
+        function generateCookiePolicy() {
+            const companyName = formData.companyName || 'Your Company';
+            return `
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cookie Policy - ${companyName}</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; max-width: 800px; margin: 0 auto; padding: 20px; }
+        h1, h2 { color: #333; }
+        .header { text-align: center; border-bottom: 2px solid #333; padding-bottom: 20px; margin-bottom: 30px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Cookie Policy</h1>
+        <h2>${companyName}</h2>
+        <p>Effective Date: ${new Date().toDateString()}</p>
+    </div>
+
+    <h2>1. What Are Cookies</h2>
+    <p>Cookies are small text files stored on your device when you visit our website.</p>
+
+    <h2>2. Types of Cookies We Use</h2>
+    <ul>
+        <li><strong>Essential Cookies:</strong> Necessary for website functionality</li>
+        <li><strong>Analytics Cookies:</strong> Help us understand how visitors use our site</li>
+        <li><strong>Marketing Cookies:</strong> Used to deliver relevant advertisements</li>
+    </ul>
+
+    <h2>3. Managing Cookies</h2>
+    <p>You can control cookies through your browser settings. Note that disabling cookies may affect website functionality.</p>
+
+    <h2>4. Contact Us</h2>
+    <p>For questions about our use of cookies, please contact us at [your email].</p>
+
+    <p><em>This document was generated using ComplianceGen. Please have it reviewed by legal professionals.</em></p>
+    <p>&copy; 2026 All rights reserved to Yaniv Radunsky.</p>
+</body>
+</html>
+            `;
+        }
+
+        function generateIncidentResponsePlan() {
+            const companyName = formData.companyName || 'Your Company';
+            return `
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Incident Response Plan - ${companyName}</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; max-width: 800px; margin: 0 auto; padding: 20px; }
+        h1, h2 { color: #333; }
+        .header { text-align: center; border-bottom: 2px solid #333; padding-bottom: 20px; margin-bottom: 30px; }
+        .emergency { background: #ffe6e6; padding: 15px; border-left: 5px solid #ff4444; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Data Breach Incident Response Plan</h1>
+        <h2>${companyName}</h2>
+        <p>Effective Date: ${new Date().toDateString()}</p>
+    </div>
+
+    <div class="emergency">
+        <h3>🚨 Emergency Contact Information</h3>
+        <p><strong>Data Protection Officer:</strong> [Name and Contact]</p>
+        <p><strong>Legal Counsel:</strong> [Name and Contact]</p>
+        <p><strong>IT Security Team:</strong> [Name and Contact]</p>
+    </div>
+
+    <h2>1. Immediate Response (0-24 hours)</h2>
+    <ul>
+        <li>Contain the breach and assess scope</li>
+        <li>Document all findings</li>
+        <li>Notify the incident response team</li>
+        <li>Preserve evidence</li>
+    </ul>
+
+    <h2>2. Assessment Phase (24-72 hours)</h2>
+    <ul>
+        <li>Determine if personal data is involved</li>
+        <li>Assess risk to individuals</li>
+        <li>Evaluate legal notification requirements</li>
+        <li>Prepare breach notification</li>
+    </ul>
+
+    <h2>3. Notification Requirements</h2>
+    ${formData.locations.includes('eu') ? '<p><strong>GDPR:</strong> Notify supervisory authority within 72 hours</p>' : ''}
+    ${formData.locations.includes('usa') ? '<p><strong>State Laws:</strong> Check individual state notification requirements</p>' : ''}
+    
+    <h2>4. Recovery and Lessons Learned</h2>
+    <ul>
+        <li>Implement corrective measures</li>
+        <li>Review and update security controls</li>
+        <li>Conduct post-incident analysis</li>
+        <li>Update incident response procedures</li>
+    </ul>
+
+    <p><em>This document was generated using ComplianceGen. Please have it reviewed by legal professionals.</em></p>
+    <p>&copy; 2026 All rights reserved to Yaniv Radunsky.</p>
+</body>
+</html>
+            `;
+        }
+
+        function generateComplianceChecklist() {
+            const companyName = formData.companyName || 'Your Company';
+            return `
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Compliance Checklist - ${companyName}</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; max-width: 800px; margin: 0 auto; padding: 20px; }
+        h1, h2 { color: #333; }
+        .header { text-align: center; border-bottom: 2px solid #333; padding-bottom: 20px; margin-bottom: 30px; }
+        .checklist { list-style-type: none; }
+        .checklist li { margin: 10px 0; padding: 10px; background: #f9f9f9; border-left: 4px solid #007cba; }
+        .checklist li:before { content: "☐ "; font-weight: bold; }
+        .score { background: #e6f3ff; padding: 15px; margin: 20px 0; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Compliance Implementation Checklist</h1>
+        <h2>${companyName}</h2>
+        <p>Generated: ${new Date().toDateString()}</p>
+    </div>
+
+    <div class="score">
+        <h3>Your Compliance Scores</h3>
+        <p><strong>GDPR Compliance:</strong> ${complianceScores.gdpr}%</p>
+        <p><strong>CCPA Compliance:</strong> ${complianceScores.ccpa}%</p>
+        <p><strong>ISO 27001 Readiness:</strong> ${complianceScores.iso}%</p>
+    </div>
+
+    <h2>Priority Actions</h2>
+    <ul class="checklist">
+        <li>Review and implement the generated privacy policy</li>
+        <li>Set up data retention schedules (currently: ${formatRetentionPeriod(formData.dataRetention)})</li>
+        <li>Train staff on data protection procedures</li>
+        ${complianceScores.gdpr < 70 ? '<li>Enhance GDPR compliance measures</li>' : ''}
+        ${complianceScores.iso < 60 ? '<li>Improve information security controls</li>' : ''}
+        <li>Establish data breach notification procedures</li>
+        <li>Implement data subject rights request procedures</li>
+        <li>Regular compliance audits and reviews</li>
+    </ul>
+
+    <h2>Security Improvements Needed</h2>
+    <ul class="checklist">
+        ${['encryption', 'access-control', 'backups', 'monitoring', 'training', 'incident-response']
+            .filter(measure => !formData.securityMeasures.includes(measure))
+            .map(measure => `<li>Implement ${formatSecurityMeasure(measure)}</li>`).join('')}
+    </ul>
+
+    <h2>Ongoing Maintenance</h2>
+    <ul class="checklist">
+        <li>Review policies annually</li>
+        <li>Monitor regulatory changes</li>
+        <li>Conduct regular security assessments</li>
+        <li>Update staff training programs</li>
+        <li>Maintain incident response capabilities</li>
+    </ul>
+
+    <p><strong>Next Review Date:</strong> ${new Date(Date.now() + 365*24*60*60*1000).toDateString()}</p>
+    
+    <p><em>This checklist was generated using ComplianceGen. Please consult with legal and security professionals for comprehensive compliance assurance.</em></p>
+    <p>&copy; 2026 All rights reserved to Yaniv Radunsky.</p>
+</body>
+</html>
+            `;
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateProgress();
+        });
+    </script>
+</body>
+</html>
